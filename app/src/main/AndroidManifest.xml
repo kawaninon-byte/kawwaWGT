@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_kawwa_gemini"
+        android:label="kawwaWGT"
+        android:roundIcon="@drawable/ic_kawwa_gemini"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KawwaWGT">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".KawwaWidgetProvider"
+            android:exported="true"
+            android:label="kawwaWGT 4×2">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.kawwa.wgt.ACTION_SELECT_DAY" />
+                <action android:name="com.kawwa.wgt.ACTION_REFRESH" />
+                <action android:name="com.kawwa.wgt.ACTION_AUTO_UPDATE" />
+                <action android:name="com.kawwa.wgt.ACTION_TOGGLE_BELLS" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kawwa_widget_info" />
+        </receiver>
+    </application>
+</manifest>
